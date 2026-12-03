@@ -41,7 +41,6 @@ func (s *Store) SetupClientTable() {
 	return
 }
 
-// Get/Register/Disable
 func RegisterClient(ctx context.Context, db *sql.DB, c Client) error {
 	query := `
 		INSERT INTO clients (client_id, name, website, callback_url, client_secret, is_active)

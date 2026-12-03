@@ -14,12 +14,10 @@ type ClientHandler struct {
 	db *sql.DB
 }
 
-// NewAdminHandler acts as a constructor for dependency injection
 func NewClientHandler(db *sql.DB) *ClientHandler {
 	return &ClientHandler{db: db}
 }
 
-// Routes encapsulates all endpoints and middleware for this group
 func (ch *ClientHandler) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", ch.GetClient)
@@ -101,7 +99,6 @@ func (ch ClientHandler) RegisterClient(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var c Client
-	// unmarshal request payload
 	err := json.NewDecoder(r.Body).Decode(&c)
 	if err != nil {
 		http.Error(w, "Invalid JSON payload", http.StatusBadRequest)
@@ -109,7 +106,6 @@ func (ch ClientHandler) RegisterClient(w http.ResponseWriter, r *http.Request) {
 	}
 	defer r.Body.Close()
 
-	// Create a client_id & client_secret
 	c.ClientId = uuid.NewV4().String()
 	c.ClientSecret = rand.Text()
 
