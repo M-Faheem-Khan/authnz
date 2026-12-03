@@ -1,0 +1,1 @@
+Implementation of various authentication and authorization patterns/protocols
